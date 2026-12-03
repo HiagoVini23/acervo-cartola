@@ -2,43 +2,34 @@
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Acervo de Troféus</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0b0d10">
+    <title>Acervo Cartola</title>
     <link rel="stylesheet" href="index.css">
     <link rel="preload" href="./database.json" as="fetch" crossorigin="anonymous">
 </head>
 <body>
-    <div class="container">
-        <h1 class="titulo-principal">Acervo de Troféus</h1>
-        
-        <!-- Navegação -->
-        <nav class="navegacao">
-            <a href="index.html" class="nav-link active">Acervo por Jogador</a>
-            <a href="cronologia.html" class="nav-link">Cronologia</a>
-        </nav>
-        
-        <!-- Legenda dos Troféus -->
-        <div class="legenda-cantinho">
-            <div class="legenda-item">
-                <img src="figures/liga.png" alt="Troféu Liga" loading="lazy">
-                <span>Liga<br>Clássica</span>
-            </div>
-            <div class="legenda-item">
-                <img src="figures/liga-corridos.png" alt="Troféu Liga de Pontos Corridos" loading="lazy">
-                <span>Pontos<br>Corridos</span>
-            </div>
-            <div class="legenda-item">
-                <img src="figures/copa.png" alt="Troféu Copa" loading="lazy">
-                <span>Copa</span>
-            </div>
-        </div>
-           
-        <div id="jogadores-container">
-            <!-- Os jogadores serão carregados aqui pelo JavaScript -->
-        </div>
+    <div class="app">
+        <header>
+            <h1>Acervo <span>Cartola</span></h1>
+            <p id="resumo"></p>
+        </header>
+
+        <div class="titulo-secao"><h2 id="tit-temporada"></h2><small class="dica-deslize">deslize ›</small></div>
+        <div class="carrossel" id="carrossel"></div>
+
+        <div class="titulo-secao"><h2>Coleção</h2><small>toque para ver os títulos</small></div>
+        <div class="filtros" id="filtros"></div>
+        <div class="grade" id="grade"></div>
+
+        <div class="titulo-secao" id="linha-do-tempo"><h2>Linha do tempo</h2></div>
+        <div class="timeline" id="timeline"></div>
     </div>
 
-    <button id="btn-topo" class="btn-topo" title="Voltar ao topo">↑</button>
+    <button id="btn-topo" class="btn-topo" title="Voltar ao topo" aria-label="Voltar ao topo">↑</button>
+
+    <div class="veu" id="veu"></div>
+    <div class="sheet" id="sheet"><div class="alca"></div><div id="sheet-conteudo"></div></div>
 
     <script src="dataManager.js"></script>
     <script src="script.js"></script>

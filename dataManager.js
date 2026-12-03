@@ -62,38 +62,11 @@ class DataManager {
         return pontuacao;
     }
 
-    agruparTrofeus(trofeus) {
-        const ligas = [];
-        const copas = [];
-        const ligasCorridos = [];
-        
-        for (const trofeu of trofeus) {
-            switch (trofeu.tipo) {
-                case 'liga':
-                    ligas.push(trofeu);
-                    break;
-                case 'copa':
-                    copas.push(trofeu);
-                    break;
-                case 'liga-corridos':
-                    ligasCorridos.push(trofeu);
-                    break;
-            }
-        }
-        
-        // Ordena por ano
-        ligas.sort((a, b) => a.ano - b.ano);
-        copas.sort((a, b) => a.ano - b.ano);
-        ligasCorridos.sort((a, b) => a.ano - b.ano);
-        
-        return [...ligas, ...copas, ...ligasCorridos];
-    }
-
     formatarTipo(tipo) {
         const tipos = {
             'liga': 'Liga Clássica',
             'copa': 'Copa',
-            'liga-corridos': 'Liga de Pontos'
+            'liga-corridos': 'Pontos Corridos'
         };
         
         return tipos[tipo] || tipo;
