@@ -87,6 +87,14 @@
             {
                 "tipo": "liga",
                 "ano": 2018
+            },
+            {
+                "tipo": "liga",
+                "ano": 2026
+            },
+            {
+                "tipo": "liga-corridos",
+                "ano": 2026
             }
         ]
     },
