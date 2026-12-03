@@ -71,13 +71,14 @@ function renderizarGrade() {
     const lista = filtro === 'geral'
         ? ranking
         : ranking.filter(j => j.cont[filtro]).sort((a, b) => b.cont[filtro] - a.cont[filtro]);
+    const tiposVisiveis = filtro === 'geral' ? TIPOS : TIPOS.filter(t => t.id === filtro);
 
     document.getElementById('grade').innerHTML = lista.map((j, i) => `
         <button class="jog" data-jogador="${j.nome}">
             <span class="pos ${i < 3 ? 'o' + (i + 1) : ''}">${i + 1}º</span>
             <img class="escudo" src="${j.imagem_escudo}" alt="Escudo do ${j.nome}" loading="lazy">
             <strong>${j.nome}</strong>
-            <div class="contagem">${TIPOS.map(t => `
+            <div class="contagem">${tiposVisiveis.map(t => `
                 <span class="${j.cont[t.id] ? '' : 'zero'}"><img src="${icone(t.id)}" alt="${nomeTipo(t.id)}">${j.cont[t.id]}<small>${t.sigla}</small></span>`).join('')}
             </div>
         </button>`).join('');
